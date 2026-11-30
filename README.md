@@ -43,3 +43,6 @@ Copy the folder to `wp-content/plugins/voice-booking`, activate it, then set the
 ```
 php tests/test-logic.php
 ```
+
+> **Tested** on WordPress 7.1 / PHP 8.3 / MySQL 8.4 with plain permalinks. If pretty permalinks are off, use
+> `https://your-site/?rest_route=/<namespace>/<path>` instead of `/wp-json/...`. The bundled Python clients already do this.

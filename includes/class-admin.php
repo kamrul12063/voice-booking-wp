@@ -47,7 +47,13 @@ class Admin {
 	}
 
 	private static function back( $page, $key, $text ) {
-		wp_safe_redirect( add_query_arg( array( 'page' => $page, $key => rawurlencode( $text ) ), admin_url( 'admin.php' ) ) );
+		$args = array( 'page' => $page, $key => rawurlencode( $text ) );
+		// Stay on the day the staff member was looking at.
+		$day = isset( $_POST['day'] ) ? sanitize_text_field( wp_unslash( $_POST['day'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		if ( preg_match( '/^\d{4}-\d{2}-\d{2}$/', $day ) ) {
+			$args['day'] = $day;
+		}
+		wp_safe_redirect( add_query_arg( $args, admin_url( 'admin.php' ) ) );
 		exit;
 	}
 

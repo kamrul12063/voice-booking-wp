@@ -37,6 +37,7 @@ $prev = ( new DateTimeImmutable( $day ) )->modify( '-1 day' )->format( 'Y-m-d' )
 						<?php wp_nonce_field( 'vbk_cancel' ); ?>
 						<input type="hidden" name="action" value="vbk_cancel">
 						<input type="hidden" name="ref" value="<?php echo esc_attr( $r['ref'] ); ?>">
+						<input type="hidden" name="day" value="<?php echo esc_attr( $day ); ?>">
 						<button class="button-link-delete">Cancel</button>
 					</form>
 				<?php endif; ?>
