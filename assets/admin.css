@@ -1,0 +1,6 @@
+.vbk .vbk-bar { display: flex; gap: 8px; align-items: center; margin: 12px 0; }
+.vbk .vbk-bar form { margin: 0; }
+.vbk .vbk-count { margin-left: 8px; font-weight: 600; }
+.vbk .vbk-form { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
+.vbk tr.vbk-cancelled td { color: #a7aaad; text-decoration: line-through; }
+.vbk tr.vbk-cancelled td:last-child { text-decoration: none; }
